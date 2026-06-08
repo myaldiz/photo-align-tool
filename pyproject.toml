@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passport-photo"
+version = "0.1.0"
+description = "Detect, assess, crop and tile passport/visa photos to per-document specs (Turkey, US, Schengen, ICAO)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "photo-align-tool" }]
+dependencies = [
+    "numpy>=2.3",
+    "opencv-python>=4.8.0",
+    "scikit-image>=0.21",
+    "pillow>=10.0",
+    "reportlab>=4.0",
+    "scipy>=1.10",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+    # Heavy ML deps (torch, onnxruntime-gpu, insightface, rembg) are installed via
+    # environment.yml so their CUDA builds can be pinned; they are imported lazily.
+]
+
+[project.scripts]
+papt = "passport_photo.cli:main"
+
+[tool.setuptools]
+packages = ["passport_photo"]
+
+[tool.setuptools.package-data]
+passport_photo = ["../presets/*.yaml"]

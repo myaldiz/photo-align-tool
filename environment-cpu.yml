@@ -1,0 +1,35 @@
+# CPU-only conda environment for the passport/visa photo toolkit.
+#
+#   conda env create -f environment-cpu.yml
+#   conda activate passport-photo-cpu
+#   pip install -e .
+#
+# Use this on machines without an NVIDIA GPU (Linux/Windows/Intel-Mac). It installs
+# the plain `onnxruntime` and default CPU torch wheels from PyPI, so there is NO
+# onnxruntime CPU/GPU uninstall dance (see setup.sh) -- the CPU onnxruntime is exactly
+# what we want here. numpy 2.3+ is required by rembg.
+name: passport-photo-cpu
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=2.3
+  # Build toolchain for InsightFace's Cython extensions:
+  - cython
+  - c-compiler
+  - cxx-compiler
+  - pip:
+      - torch
+      - torchvision
+      - onnxruntime>=1.17
+      - insightface>=0.7.3
+      - "rembg>=2.0.50"
+      - opencv-python>=4.8.0
+      - scikit-image>=0.21
+      - pillow>=10.0
+      - reportlab>=4.0
+      - scipy>=1.10
+      - pyyaml>=6.0
+      - tqdm>=4.65
+      - pytest>=7.0

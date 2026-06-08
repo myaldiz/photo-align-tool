@@ -1,0 +1,23 @@
+# Outputs
+output/
+
+# Personal photos / scratch
+images/
+images_other/
+*.egg-info/
+build/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Model caches downloaded at runtime
+.insightface/
+.u2net/
+
+# Env
+.venv/
+.env

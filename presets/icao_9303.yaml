@@ -1,0 +1,32 @@
+name: icao_9303
+document: "ICAO 9303 generic biometric (35x45 mm)"
+description: "Generic ICAO Doc 9303 biometric portrait, 35x45 mm. Extensible baseline most countries inherit from."
+sources:
+  - "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p5_cons_en.pdf"
+
+photo:
+  width_mm: 35
+  height_mm: 45
+
+print:
+  default_dpi: 600        # ICAO 9303 recommends >= 300 dpi; 600 is above minimum and no upscaling
+
+head_height_mm: { min: 31.5, target: 34, max: 36 }
+
+vertical_anchor:
+  mode: crown_top_margin
+  mm: { min: 2, target: 4, max: 6 }
+
+background:
+  type: off_white
+  replace_rgb: [247, 247, 247]
+  uniformity_max_std: 6.0
+
+digital:
+  enabled: true
+  long_edge_px: 531        # fixed digital size (45 mm @ 300 dpi equiv); independent of print dpi
+  max_bytes: 245760
+
+notes:
+  - "Face occupies 70-80% of photo height. Eyes level, both visible, neutral gaze."
+  - "Uniform light background, even lighting, no shadows. Head roll/yaw/pitch near 0."

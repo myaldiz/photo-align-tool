@@ -1,0 +1,47 @@
+# Conda environment for the passport/visa photo toolkit.
+#
+#   conda env create -f environment.yml
+#   conda activate passport-photo
+#   pip install -e .
+#
+# Strategy: conda provides Python + native libs; the ML/CV stack is installed via
+# pip so we can pin the CUDA build of PyTorch / onnxruntime-gpu precisely. Targets an
+# NVIDIA RTX 3090 Ti (Ampere, sm_86). torch ships CUDA 13 wheels matching driver 13.x.
+# numpy 2.3+ is required by rembg; torch 2.12 / insightface 1.x support numpy 2.
+# NOTE: rembg pulls the CPU `onnxruntime`; we uninstall it post-install so the GPU
+# `onnxruntime-gpu` CUDAExecutionProvider is used (see README / setup).
+name: passport-photo
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=2.3
+  # Build toolchain for InsightFace's Cython extensions:
+  - cython
+  - c-compiler
+  - cxx-compiler
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch
+      - torchvision
+      - onnxruntime-gpu>=1.17
+      # CUDA 12 runtime libs that onnxruntime-gpu needs (torch ships CUDA 13);
+      # passport_photo.gpu preloads these so the CUDAExecutionProvider works.
+      - nvidia-cuda-runtime-cu12
+      - nvidia-cuda-nvrtc-cu12
+      - nvidia-nvjitlink-cu12
+      - nvidia-cublas-cu12
+      - nvidia-cudnn-cu12
+      - nvidia-cufft-cu12
+      - nvidia-curand-cu12
+      - insightface>=0.7.3
+      - "rembg[gpu]>=2.0.50"
+      - opencv-python>=4.8.0
+      - scikit-image>=0.21
+      - pillow>=10.0
+      - reportlab>=4.0
+      - scipy>=1.10
+      - pyyaml>=6.0
+      - tqdm>=4.65
+      - pytest>=7.0

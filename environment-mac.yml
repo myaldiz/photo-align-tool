@@ -1,0 +1,36 @@
+# macOS (Apple Silicon) conda environment for the passport/visa photo toolkit.
+#
+#   conda env create -f environment-mac.yml
+#   conda activate passport-photo-mac
+#   pip install -e .
+#
+# On macOS the plain `onnxruntime` wheel includes the CoreMLExecutionProvider, which
+# passport_photo/gpu.py enables at runtime -- no GPU-specific wheels or onnxruntime
+# uninstall dance needed. torch uses the MPS-capable default wheel from PyPI. The
+# c-compiler/cxx-compiler resolve to clang on conda-forge osx-arm64, which builds
+# InsightFace's Cython extensions fine. numpy 2.3+ is required by rembg.
+name: passport-photo-mac
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=2.3
+  # Build toolchain for InsightFace's Cython extensions (clang on osx-arm64):
+  - cython
+  - c-compiler
+  - cxx-compiler
+  - pip:
+      - torch
+      - torchvision
+      - onnxruntime>=1.17
+      - insightface>=0.7.3
+      - "rembg>=2.0.50"
+      - opencv-python>=4.8.0
+      - scikit-image>=0.21
+      - pillow>=10.0
+      - reportlab>=4.0
+      - scipy>=1.10
+      - pyyaml>=6.0
+      - tqdm>=4.65
+      - pytest>=7.0

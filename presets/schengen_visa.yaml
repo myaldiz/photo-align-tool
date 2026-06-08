@@ -1,0 +1,34 @@
+name: schengen_visa
+document: "Schengen / EU Visa (35x45 mm)"
+description: "EU Schengen visa photo, 35x45 mm, head 32-36 mm. Light-gray background (plain white is frequently rejected)."
+sources:
+  - "https://schengenvisainfo.com/photo/"
+  - "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32009R0810"
+
+photo:
+  width_mm: 35
+  height_mm: 45
+
+print:
+  default_dpi: 600        # EU/ICAO require >= 300 dpi; 600 is above minimum and no upscaling
+
+head_height_mm: { min: 32, target: 34, max: 36 }
+
+# Crown sits a few mm below the top edge; ICAO upper-frame positioning.
+vertical_anchor:
+  mode: crown_top_margin
+  mm: { min: 2, target: 4, max: 6 }
+
+background:
+  type: light_gray
+  replace_rgb: [210, 213, 217]   # light cool gray
+  uniformity_max_std: 6.0
+
+digital:
+  enabled: true
+  long_edge_px: 531        # fixed digital size (45 mm @ 300 dpi equiv); independent of print dpi
+  max_bytes: 245760
+
+notes:
+  - "Background must be LIGHT GRAY (or light blue), NOT white -- white is a top rejection reason."
+  - "Face must fill ~70-80% of the photo height. Neutral expression, mouth closed."

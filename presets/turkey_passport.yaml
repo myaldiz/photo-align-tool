@@ -1,0 +1,34 @@
+name: turkey_passport
+document: "Turkey Passport / e-Pasaport (biometric, 50x60 mm)"
+description: "Turkish biometric passport photo. Required both inside Turkey (Nufus) and at Turkish consulates in the US."
+sources:
+  - "https://losangeles-cg.mfa.gov.tr/Mission/ShowInfoNote/411309"
+  - "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p5_cons_en.pdf"
+
+photo:
+  width_mm: 50
+  height_mm: 60
+
+print:
+  default_dpi: 600        # >= 300 minimum required by MFA; 600 is well above it and no upscaling
+
+head_height_mm: { min: 32, target: 34, max: 36 }
+
+vertical_anchor:
+  mode: crown_top_margin
+  mm: { min: 4, target: 7, max: 10 }
+
+background:
+  type: white
+  replace_rgb: [255, 255, 255]
+  uniformity_max_std: 6.0
+
+digital:
+  enabled: true
+  long_edge_px: 709        # fixed digital size (60 mm @ 300 dpi equiv); independent of print dpi
+  max_bytes: 245760        # <= 240 KB
+
+notes:
+  - "Turkish consulates in the US require 50x60 mm, NOT US 2x2 in."
+  - "Pure white background, neutral expression, mouth closed, no glasses."
+  - "Photo must be < 6 months old."
