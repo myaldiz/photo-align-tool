@@ -1,0 +1,35 @@
+name: schengen_visa_white
+document: "Schengen / EU Visa (35x45 mm, white background)"
+description: "Schengen visa photo, 35x45 mm, head 32-36 mm. Pure white background -- some consulates (e.g. Italy) require white instead of the light-gray most other Schengen states prefer; see schengen_visa for that default."
+sources:
+  - "https://schengenvisainfo.com/photo/"
+  - "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32009R0810"
+  - "https://consnewyork.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/visas-to-enter-italy/business/"
+
+photo:
+  width_mm: 35
+  height_mm: 45
+
+print:
+  default_dpi: 600        # EU/ICAO require >= 300 dpi; 600 is above minimum and no upscaling
+
+head_height_mm: { min: 32, target: 34, max: 36 }
+
+# Crown sits a few mm below the top edge; ICAO upper-frame positioning.
+vertical_anchor:
+  mode: crown_top_margin
+  mm: { min: 2, target: 4, max: 6 }
+
+background:
+  type: white
+  replace_rgb: [255, 255, 255]
+  uniformity_max_std: 6.0
+
+digital:
+  enabled: true
+  long_edge_px: 531        # fixed digital size (45 mm @ 300 dpi equiv); independent of print dpi
+  max_bytes: 245760
+
+notes:
+  - "Use this preset instead of schengen_visa when the specific consulate (e.g. Italian) asks for a plain WHITE background."
+  - "Face must fill ~70-80% of the photo height. Neutral expression, mouth closed."

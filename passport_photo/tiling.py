@@ -22,6 +22,15 @@ from .config import mm_to_px
 PAPERS_MM = {
     "letter": (215.9, 279.4),   # 8.5 x 11 in
     "a4": (210.0, 297.0),
+    "a5": (148.0, 210.0),
+    # 4x6in photo paper, laid out LANDSCAPE (152.4 wide x 101.6 tall). Photo labs
+    # print small multi-up ID photos this way round because 35-50mm-wide tiles
+    # only fit 2-across on a 101.6mm-wide portrait sheet, vs 3-4-across when the
+    # 152.4mm dimension is used as the row-wrap width.
+    "4x6": (152.4, 101.6),
+    # Same sheet, PORTRAIT (101.6 wide x 152.4 tall) -- forces a 2-across wrap for
+    # 35-50mm-wide tiles, e.g. a clean 2x2 grid of four 35x45mm photos.
+    "4x6-portrait": (101.6, 152.4),
 }
 
 # Cut-guide / crop-mark styling (physical, DPI-independent).

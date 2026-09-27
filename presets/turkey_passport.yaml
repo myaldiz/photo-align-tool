@@ -3,6 +3,9 @@ document: "Turkey Passport / e-Pasaport (biometric, 50x60 mm)"
 description: "Turkish biometric passport photo. Required both inside Turkey (Nufus) and at Turkish consulates in the US."
 sources:
   - "https://losangeles-cg.mfa.gov.tr/Mission/ShowInfoNote/411309"
+  - "https://www.nvi.gov.tr/istanbul/biyometrik-fotograf-nasil-olmalidir"
+  - "https://munster-bk.mfa.gov.tr/Mission/ShowAnnouncement/119516"   # face 32-36 mm, 70-80% of height
+  - "https://www.dhmi.gov.tr/Documents/Biometrik%20Foto%C4%9Fraf%20%C3%96zellikleri-.pdf"  # 50x60 (T.C. pasaport): hairline->chin 32-36 mm, face 70-80% of height
   - "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p5_cons_en.pdf"
 
 photo:
@@ -12,11 +15,17 @@ photo:
 print:
   default_dpi: 600        # >= 300 minimum required by MFA; 600 is well above it and no upscaling
 
-head_height_mm: { min: 32, target: 34, max: 36 }
+# Turkish sources give 32-36 mm measured HAIRLINE->chin ("sac bitiminden cene"), and
+# "face = 70-80% of photo height" (42-48 mm of 60). The 32-36 mm figure is NOT
+# chin->crown (that would be only 53-60% -- it is the ICAO 35x45 number). Hairline->chin
+# is ~0.8 of chin->crown, so both rules overlap at chin->crown ~42-45 mm.
+head_height_mm: { min: 42, target: 43, max: 45 }
 
 vertical_anchor:
   mode: crown_top_margin
-  mm: { min: 4, target: 7, max: 10 }
+  # No official Turkish figure. ICAO TR Portrait Quality 5.4: eye midpoint 30-50% of height
+  # from top (18-30 mm here); 3 mm puts eyes at ~41%, near the centre of that band.
+  mm: { min: 2, target: 3, max: 5 }
 
 background:
   type: white

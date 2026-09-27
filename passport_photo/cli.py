@@ -127,6 +127,7 @@ def cmd_sheet(args):
         print(f"  + {count} x {preset.name} ({preset.width_mm:g}x{preset.height_mm:g}mm)")
 
     layout = layout_sheets(tiles, paper=args.paper,
+                           margin_mm=args.margin_mm, gap_mm=args.gap_mm,
                            cut_guides=not args.no_cut_guides,
                            crop_marks=not args.no_cut_guides)
     base = f"{_stem(args.image)}_sheet"
@@ -169,9 +170,11 @@ def build_parser():
     sh.add_argument("image")
     sh.add_argument("--add", action="append", required=True,
                     help="preset[:count], e.g. --add turkey_passport:4 --add schengen_visa:2")
-    sh.add_argument("--paper", choices=["letter", "a4"], default="a4")
+    sh.add_argument("--paper", choices=["letter", "a4", "a5", "4x6", "4x6-portrait"], default="a4")
     sh.add_argument("--dpi", type=float, default=DEFAULT_DPI)
     sh.add_argument("--replace-bg", action="store_true")
+    sh.add_argument("--margin-mm", type=float, default=6.0, help="page margin (mm)")
+    sh.add_argument("--gap-mm", type=float, default=4.0, help="gap between tiles (mm)")
     sh.add_argument("--no-cut-guides", action="store_true")
     sh.add_argument("--out", default=str(OUTPUT_DIR))
     sh.set_defaults(func=cmd_sheet)
